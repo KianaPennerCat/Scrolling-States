@@ -5,8 +5,8 @@ class SlideshowScroll extends Phaser.Scene {
 
     init() {
         this.VEL = 175
-        this.SCROLLDURATION = 600
-        this.SCROLLSTYLE = 'Linear'
+        this.SCROLLDURATION = 300
+        this.SCROLLSTYLE = 'Quad.easeOut'
     }
 
     create() {
@@ -66,10 +66,10 @@ class SlideshowScroll extends Phaser.Scene {
         this.playerDirection = new Phaser.Math.Vector2()
 
         // only allow move if the camera isn't scrolling
-        if(!this.p1.scrollLock) {
+        if(this.p1.scrollLock) {
             if(cursors.left.isDown) {
-                this.playerDirection.x = -1
-            } 
+                this.p1.setVelocity(0)
+            }
             if(cursors.right.isDown) {
                 this.playerDirection.x = 1
             } 
@@ -118,7 +118,7 @@ class SlideshowScroll extends Phaser.Scene {
             obj.scrollLock = true
             // tween player
             this.tweens.add({
-                x: { from: obj.x, to: obj.x + obj.width },
+                x: { from: obj.x, to: obj.x + obj.width * 0.6 },
                 ...tweenProperties, // shared properties are spread
             })
             // pan camera
